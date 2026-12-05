@@ -338,9 +338,9 @@ h2.t{background:linear-gradient(180deg,var(--ink) 30%,var(--muted));-webkit-back
   <h2 class="t rv" id="h-t">Время идёт вниз.</h2>
   <p class="lead rv" style="--d:.1s">Что было, что сейчас и что будет.</p>
   <ol class="tl" id="tl">
-    <li class="ev past"><span class="node"></span><div class="card"><span class="tag">Было</span><time>14-15 ноября, 18:20 - 03:00</time><strong>Ночные посиделки, игры, просмотр аниме</strong><p>Войс-чат · 8 ч 15 мин · 2 человек</p></div></li>
+    <li class="ev past"><span class="node"></span><div class="card"><span class="tag">Было</span><time>4-5 декабря, 16:00 - 01:00</time><strong> Игры </strong><p>Войс-чат · 10 ч 05 мин · 5 человек</p></div></li>
     <li class="ev now"><span class="node"></span><div class="card"><span class="tag">Сейчас</span><div class="clock" id="clock">00:00:00</div><p id="today"></p></div></li>
-    <li class="ev next"><span class="node"></span><div class="card"><span class="tag">Скоро</span><time id="nextd">Суббота-Воскресенье, 18:00</time><strong>Видеочат и Left 4 Dead 2 в Discord</strong><p>До войс-чата в Субботу-Воскресенье в Discord осталось:</p><div class="count" id="count" role="timer" aria-live="off"></div></div></li>
+    <li class="ev next"><span class="node"></span><div class="card"><span class="tag">Скоро</span><time id="nextd">Суббота-Воскресенье, 18:00</time><strong>Фортнайт и Пиратсиккй Токен</strong><p>До войс-чата в Субботу-Воскресенье осталось:</p><div class="count" id="count" role="timer" aria-live="off"></div></div></li>
   </ol>
 </div></section>
 
@@ -360,7 +360,7 @@ h2.t{background:linear-gradient(180deg,var(--ink) 30%,var(--muted));-webkit-back
   <h2 class="t rv" id="h-a">Доска наград.</h2>
   <p class="lead rv" style="--d:.1s">Тяни дерево, чтобы покрутить. Переверни награду и увидишь гравировку на подставке.</p>
   <div class="board rv" style="--d:.15s">
-    <div class="bt"><strong>Apple Family · Зал славы</strong><span>Рекорд: самый долгий войс-чат, 8 часов</span></div>
+    <div class="bt"><strong>Apple Family · Зал славы</strong><span>Рекорд: самый долгий войс-чат, 10 часов</span></div>
     <div class="awg">
       <article class="ac gold" data-tier="gold">
         <div class="vw" tabindex="0" role="group" aria-label="Золотое дерево, 3D-награда. Стрелки вращают, Enter переворачивает."><canvas></canvas><div class="fbk" aria-hidden="true"><svg viewBox="0 0 200 230"><use href="#ap"/></svg></div></div>
@@ -373,7 +373,7 @@ h2.t{background:linear-gradient(180deg,var(--ink) 30%,var(--muted));-webkit-back
         <div class="vw" tabindex="0" role="group" aria-label="Алмазное дерево, 3D-награда. Стрелки вращают, Enter переворачивает."><canvas></canvas><div class="fbk" aria-hidden="true"><svg viewBox="0 0 200 230"><use href="#ap"/></svg></div></div>
         <div class="ai"><span class="chip">Алмаз</span><button class="flip" type="button" aria-pressed="false">Перевернуть</button></div>
         <h3>Алмазное дерево</h3>
-        <p class="d">Самый долгий войс-чат: 8 часов.</p>
+        <p class="d">Самый долгий войс-чат: 10 часов.</p>
         <details><summary>Что выгравировано снизу</summary><div class="det"></div></details>
       </article>
       <article class="ac silver" data-tier="silver">
@@ -389,7 +389,7 @@ h2.t{background:linear-gradient(180deg,var(--ink) 30%,var(--muted));-webkit-back
 
 <section class="people" id="people" aria-labelledby="h-p"><div class="wrap">
   <h2 class="t rv" id="h-p">Участники.</h2>
-  <p class="lead rv" style="--d:.1s">Нас шестеро. Местоимения указаны у каждого.</p>
+  <p class="lead rv" style="--d:.1s">Нас семеро. Местоимения указаны у каждого.</p>
   <div class="list" id="list"></div>
 </div></section>
 
@@ -585,12 +585,12 @@ if(fine&&!reduce){
     /* Награды ОБЕЗАТЕЛЬНО МЕНЯТЬ */
 
     var AWARDS={
-  diamond:{name:'АЛМАЗНОЕ ДЕРЕВО',foot:'APPLE FAMILY',head:['САМЫЙ ДОЛГИЙ','ВОЙС-ЧАТ'],big:'8 ЧАСОВ 35 МИНУТ',blocks:[
-    {label:'УЧАСТНИКИ',items:['Лафил','Висмут'],per:3},
-    {label:'ИГРЫ',items:['«Fortnite, Minecraft, Left 4 Dead 2»'],per:3}]},
+  diamond:{name:'АЛМАЗНОЕ ДЕРЕВО',foot:'APPLE FAMILY',head:['САМЫЙ ДОЛГИЙ','ВОЙС-ЧАТ'],big:'10 ЧАСОВ 5 МИНУТ',blocks:[
+    {label:'УЧАСТНИКИ',items:['Лафил','Висмут','Леми','Эд' 'Лексус'],per:3},
+    {label:'ИГРЫ',items:['«Fortnite, Minecraft»'],per:3}]},
   gold:{name:'ЗОЛОТОЕ ДЕРЕВО',foot:'APPLE FAMILY',head:'ЗОЛОТОЕ ДЕРЕВО',sub:'Награда семьи',blocks:[
     {label:'ПРОВЕДЕНО',items:['6 ЧАСОВ'],per:1},
-    {label:'ИГРЫ',items:['«Left 4 Dead 2, Fortnite Backrooms»'],per:1},
+    {label:'ИГРЫ',items:['«Left 4 Dead 2, Fortnite, Backrooms»'],per:1},
     {label:'УЧАСТНИКИ',items:['Лафил','Висмут, Эд'],per:3}
   ]},
   silver:{name:'СЕРЕБРЯНОЕ ДЕРЕВО',foot:'APPLE FAMILY',head:'ВОЙС-ЧАТ',big:'1 ЧАС',blocks:[
