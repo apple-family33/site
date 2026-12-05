@@ -6,21 +6,27 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#050a14">
 <meta name="description" content="Портал Telegram-канала Apple Family">
 <meta property="og:title" content="Apple Family">
 <meta property="og:description" content="Время идёт вниз: войс-чаты, кружочки и просмотр по субботам и воскресеньям.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%23a6ec62' stroke-width='3'/%3E%3Ccircle cx='12' cy='12' r='2.5' fill='%23ff4b57'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%238fd8ff' stroke-width='3'/%3E%3Ccircle cx='12' cy='12' r='2.5' fill='%23ff4b57'/%3E%3C/svg%3E">
 <title>Apple Family</title>
 <script>
   /* ============ НАСТРОЙКИ САЙТА: меняй только здесь ============ */
 window.SITE={
-  changed:false,           /* true = на карточке «Скоро» горит плашка, false = плашки нет */
-  changedText:'ХЗ',  /* текст плашки, например 'ПЕРЕНЕСЛИ' или 'ОТМЕНА' */
+  changed:true,           /* true = на карточке «Скоро» горит плашка, false = плашки нет */
+  changedText:'НАЧАЛИ РАНЬШЕ',  /* текст плашки, например 'ПЕРЕНЕСЛИ' или 'ОТМЕНА' */
   unknown:false,           /* true = «когда следующий ГЧ — неизвестно»: карточка размыта, по центру большая плашка; false = обычная карточка с таймером */
   unknownText:'СКОРО',    /* текст большой плашки */
   oldAward:true,          /* true = над серебряной наградой горит плашка, false = плашки нет */
-  oldAwardText:'Старая Награда' /* текст плашки над серебряной наградой */
+  oldAwardText:'Старая Награда', /* текст плашки над серебряной наградой */
+  eventSub:'Новогодний ивент Apple Family', /* подзаголовок окна «Ивент» */
+  eventText:'Подробности появятся здесь. Следи за каналом.', /* описание ивента */
+  eraTitle:'Новая эра', /* название блока «Новая эра» в окне «Ивент» (пусто = блока нет) */
+  eraText:'Плюс, Зимний ивент', /* пара слов под названием, можно оставить пустым */
+  eraLink:'https://t.me/applefamily67/867', /* ссылка для кнопки, только http:// или https://. Пусто = кнопки нет */
+  eraLinkText:'Перейти' /* текст на кнопке */
 };
 /* ============================================================== */
 /* Лайт-режим для слабых устройств: по умолчанию ВЫКЛЮЧЕН при открытии сайта (автоопределения нет),
@@ -30,9 +36,9 @@ window.LITE=f==='1';
 if(window.LITE)document.documentElement.classList.add('lite')})();
 </script>
 <style>
-    :root{--bg:#000;--ink:#f5f5f7;--muted:#86868b;--line:rgba(255,255,255,.14);--red:#ff4b57;--green:#a6ec62;--glass:rgba(14,18,12,.72);--nav:rgba(0,0,0,.6);--ease:cubic-bezier(.28,.11,.32,1);color-scheme:dark;
+    :root{--bg:#050a14;--ink:#f2f7ff;--muted:#8a9bb3;--line:rgba(190,220,255,.16);--red:#ff4b57;--green:#8fd8ff;--glass:rgba(10,18,32,.72);--nav:rgba(5,10,20,.6);--ease:cubic-bezier(.28,.11,.32,1);color-scheme:dark;
 font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif}
-:root[data-theme="light"]{--bg:#fbfbfd;--ink:#1d1d1f;--muted:#6e6e73;--line:rgba(0,0,0,.12);--red:#e0303c;--green:#4f9a12;--glass:rgba(255,255,255,.78);--nav:rgba(251,251,253,.72);color-scheme:light}
+:root[data-theme="light"]{--bg:#f3f8fd;--ink:#0f1c2e;--muted:#5b6f86;--line:rgba(15,40,80,.12);--red:#d6303f;--green:#2a7fb8;--glass:rgba(255,255,255,.78);--nav:rgba(243,248,253,.72);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .6s var(--ease),color .6s var(--ease)}
@@ -60,12 +66,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:5
 .stick{position:sticky;top:0;height:100vh;display:grid;place-items:center;text-align:center;overflow:hidden}
 .hin{display:flex;flex-direction:column;align-items:center;padding-top:52px;will-change:transform,opacity}
 .apple{position:relative;width:min(42vh,88vw);aspect-ratio:1;margin-bottom:-1vh;cursor:grab;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.apple::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(166,236,98,.3),rgba(255,75,87,.14) 45%,transparent 70%);filter:blur(34px);animation:breathe 5s ease-in-out infinite}
+.apple::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(143,216,255,.3),rgba(255,75,87,.14) 45%,transparent 70%);filter:blur(34px);animation:breathe 5s ease-in-out infinite}
 .apple::after{content:"";position:absolute;left:30%;right:30%;bottom:7%;height:5%;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(12px)}
 :root[data-theme="light"] .apple::after{background:rgba(0,0,0,.18)}
 @keyframes breathe{50%{transform:scale(1.12);opacity:.7}}
 .apple canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-.apple .fb{display:none;position:absolute;inset:8%;width:84%;height:84%;z-index:1;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(166,236,98,.25))}
+.apple .fb{display:none;position:absolute;inset:8%;width:84%;height:84%;z-index:1;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(143,216,255,.25))}
 @keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
 html.noapple .apple canvas{display:none}
 html.noapple .apple .fb{display:block}
@@ -78,7 +84,7 @@ h1 .l:nth-child(2) i{animation-delay:.15s;background:linear-gradient(90deg,var(-
 .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .cta,.ghost{display:inline-block;text-decoration:none;font-weight:500;padding:14px 28px;border-radius:999px;opacity:0;animation:fade 1.2s var(--ease) .9s forwards}
 .cta{background:var(--ink);color:var(--bg);transition:box-shadow .4s var(--ease)}
-.cta:hover{box-shadow:0 12px 44px rgba(166,236,98,.4)}
+.cta:hover{box-shadow:0 12px 44px rgba(143,216,255,.4)}
 .ghost{border:1px solid var(--line);transition:border-color .3s}
 .ghost:hover{border-color:var(--green)}
 @keyframes fade{to{opacity:1}}
@@ -104,7 +110,7 @@ h2.t{margin:0 0 10px;font-size:clamp(2.4rem,7vw,5.2rem);line-height:1;letter-spa
 
 .tl{list-style:none;margin:80px 0 0;padding:0;position:relative;--tp:0}
 .tl::before,.tl::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
-.tl::after{background:linear-gradient(var(--green),var(--red));transform-origin:top;transform:scaleY(var(--tp));box-shadow:0 0 18px rgba(166,236,98,.5)}
+.tl::after{background:linear-gradient(var(--green),var(--red));transform-origin:top;transform:scaleY(var(--tp));box-shadow:0 0 18px rgba(143,216,255,.5)}
 .ev{position:relative;width:50%;padding:0 40px 0 0;margin:0 0 90px}
 .ev:nth-child(even){margin-left:50%;padding:0 0 0 40px}
 .node{position:absolute;top:30px;right:-9px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--muted);z-index:2;transition:border-color .6s,background .6s}
@@ -136,7 +142,7 @@ h2.t{margin:0 0 10px;font-size:clamp(2.4rem,7vw,5.2rem);line-height:1;letter-spa
 /* FEATURES */
 .fg{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);margin-top:54px}
 .fc{position:relative;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;padding:28px;transition:transform .5s var(--ease),border-color .4s,box-shadow .5s}
-.fc:hover{transform:translateY(-8px);border-color:var(--green);box-shadow:0 24px 60px -20px rgba(166,236,98,.35)}
+.fc:hover{transform:translateY(-8px);border-color:var(--green);box-shadow:0 24px 60px -20px rgba(143,216,255,.35)}
 .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));margin-bottom:60px;box-shadow:0 12px 30px -8px var(--c1)}
 .ic svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fc h3{margin:0 0 8px;font-size:1.6rem;letter-spacing:-.03em;line-height:1.1}
@@ -157,7 +163,6 @@ h2.t{margin:0 0 10px;font-size:clamp(2.4rem,7vw,5.2rem);line-height:1;letter-spa
 .m:first-child strong{font-size:2.8rem}
 .role{color:var(--muted);margin:4px 0 12px;position:relative}
 .pr{align-self:flex-start;font-size:.8rem;font-weight:600;color:var(--green);border:1px solid var(--line);border-radius:999px;padding:3px 12px;position:relative}
-.badge{position:absolute;top:24px;right:24px;font-size:.75rem;font-weight:600;color:#000;background:var(--green);border-radius:999px;padding:3px 12px}
 
 /*Мэн какойто*/
 
@@ -236,16 +241,16 @@ h2.t{background:linear-gradient(180deg,var(--ink) 30%,var(--muted));-webkit-back
 .ac::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 60%,var(--gc));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;transition:opacity .5s;animation:spin 4s linear infinite;pointer-events:none}
 .ac:hover::before,.ac:focus-within::before{opacity:1}
 .ac.diamond{animation:floaty 7s ease-in-out infinite}
-.board{background-image:linear-gradient(180deg,rgba(255,255,255,.07),transparent 38%),radial-gradient(60% 50% at 50% 0%,rgba(166,236,98,.12),transparent 70%)}
+.board{background-image:linear-gradient(180deg,rgba(255,255,255,.07),transparent 38%),radial-gradient(60% 50% at 50% 0%,rgba(143,216,255,.12),transparent 70%)}
 .fc .ic,.av{transition:transform .6s var(--ease)}
 .fc:hover .ic{transform:translateY(-6px) rotate(-6deg) scale(1.08)}
 .m:hover .av{transform:scale(1.08) rotate(-5deg)}
 .mq:hover div{animation-play-state:paused}
 .card{transition:transform .6s var(--ease),border-color .4s}
 .ev.in .card:hover{transform:translateY(-4px);border-color:var(--green)}
-.tl::after{box-shadow:0 0 26px rgba(166,236,98,.7)}
+.tl::after{box-shadow:0 0 26px rgba(143,216,255,.7)}
 .node{transition:border-color .6s,background .6s,box-shadow .6s}
-.ev.in .node{box-shadow:0 0 0 6px rgba(166,236,98,.16),0 0 20px rgba(166,236,98,.5)}
+.ev.in .node{box-shadow:0 0 0 6px rgba(143,216,255,.16),0 0 20px rgba(143,216,255,.5)}
 @keyframes rvm{from{opacity:0;translate:0 -44px;filter:blur(10px)}}
 @media (prefers-reduced-motion:reduce){.cta::after,.ac::before,.ac.diamond{animation:none!important}h1 .l:nth-child(2) i{animation:none!important;transform:none}}
 .apple::after{opacity:var(--sh,1);transform:scaleX(calc(.35 + var(--sh,1)*.65))}
@@ -289,32 +294,61 @@ h2.t{background:linear-gradient(180deg,var(--ink) 30%,var(--muted));-webkit-back
 .old{position:absolute;top:-13px;left:50%;transform:translateX(-50%);z-index:3;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--gc);color:#000;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:999px;box-shadow:0 8px 24px -8px var(--gc),inset 0 1px 0 rgba(255,255,255,.5);pointer-events:none}
 
 /* ===== лайт-режим: без размытия и тяжёлых анимаций ===== */
-:root.lite{--glass:rgba(14,18,12,.94)}
+:root.lite{--glass:rgba(10,18,32,.94)}
 :root.lite[data-theme="light"]{--glass:rgba(255,255,255,.96)}
 .lite *,.lite *::before,.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .lite .mq div,.lite .cue i,.lite .cta::after,.lite .ac::before,.lite .ac.diamond,.lite .tw,.lite .apple::before,.lite .chg,.lite .ukb span{animation:none!important}
 .lite .apple::before{filter:none}
 @media (max-width:760px){.nav-r{gap:8px}.toggle{padding:5px 10px;font-size:.78rem}}
+
+/* ===== зима ===== */
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.fc,.m,.card{box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.evb,.evg{border-color:var(--green)}
+.evg{background:none;color:inherit;cursor:pointer;font-family:inherit;font-size:inherit}
+@media (max-width:760px){.evb{display:none}}
+#evd{width:min(540px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:0;border:1px solid var(--line);border-radius:32px;color:var(--ink);background:radial-gradient(90% 60% at 50% 0%,rgba(143,216,255,.16),transparent 70%),var(--bg);box-shadow:0 60px 140px -40px rgba(0,0,0,.8)}
+#evd::backdrop{background:rgba(2,6,14,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#evd[open]{animation:evin .55s var(--ease)}
+@keyframes evin{from{opacity:0;transform:translateY(-28px) scale(.98)}}
+.evi{position:relative;padding:clamp(26px,5vw,40px);text-align:center}
+.evx{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:1.3rem;line-height:1;cursor:pointer;transition:border-color .25s}
+.evx:hover{border-color:var(--green)}
+.evf{width:44px;height:44px;margin:0 auto 14px;color:var(--green)}
+.evs{margin:0;color:var(--muted)}
+#evt{margin:6px 0 0;font-size:clamp(3rem,13vw,5.4rem);line-height:1;letter-spacing:-.05em;font-weight:700;background:linear-gradient(90deg,var(--green),#ffd35c,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.evp{margin:14px auto 0;max-width:34ch;color:var(--muted)}
+.evi .cta{margin-top:26px;opacity:1;animation:none}
+.evi .cta::after{display:none}
+.era{margin:26px 0 0;padding:20px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent)}
+.era h3{margin:0;font-size:1.7rem;letter-spacing:-.04em;line-height:1.1}
+.era p{margin:8px 0 0;color:var(--muted)}
+.era p:empty{display:none}
+.era .ghost{margin-top:14px;opacity:1;animation:none;border-color:var(--green)}
+.era .ghost[hidden]{display:none}
+.lite #evd::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (prefers-reduced-motion:reduce){#evd[open]{animation:none}}
 </style>
 <noscript><style>.rv,.m,.card,.sub,.cta,.ghost{opacity:1!important}h1 .l i{transform:none!important}</style></noscript>
 </head>
 <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ap" viewBox="0 0 200 230"><circle cx="100" cy="92" r="36" fill="currentColor"/><path d="M100 212V160M100 168C58 160 40 120 54 76M100 168C142 160 160 120 146 76M100 172C80 150 76 118 84 92M100 172C120 150 124 118 116 92" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M104 56c8-16 26-20 38-14-8 14-24 22-38 14z" fill="currentColor" opacity=".7"/><rect x="62" y="210" width="76" height="12" rx="6" fill="currentColor"/></symbol></svg>
 <canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="snow" aria-hidden="true"></canvas>
 <div class="bar" id="bar"></div>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top" aria-label="Apple Family, наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="var(--green)" stroke-width="3"/><circle cx="12" cy="12" r="2.5" fill="var(--red)"/></svg>Apple Family</a>
-  <div class="nav-r"><a href="#time">Время</a><a href="#about">Что у нас</a><a href="#awards">Награды</a><a href="#people">Участники</a>
+  <div class="nav-r"><a href="#time">Время</a><a href="#about">Что у нас</a><a href="#awards">Награды</a><a href="#people">Участники</a><button class="toggle evb" type="button" data-ev>Ивент</button>
   <button class="toggle" id="lite" type="button" aria-pressed="false" aria-label="Лёгкий режим">Лайт</button>
   <button class="toggle" id="snd" type="button" aria-pressed="true" aria-label="Звук">Звук: вкл</button>
   <button class="toggle" id="theme" type="button" aria-label="Переключить тему">Тема</button></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="stick" id="hs"><div class="hin" id="ht">
-  <div class="apple" id="apple" role="button" tabindex="0" aria-label="3D-яблоко Apple Family, вокруг него летают семь огоньков. Тяни, чтобы покрутить. Нажми, чтобы откусить">
+  <div class="apple" id="apple" role="button" tabindex="0" aria-label="3D-яблоко Apple Family, вокруг него летают семь снежинок, рядом стоит новогодняя ёлка. Тяни, чтобы покрутить. Нажми, чтобы откусить">
     <canvas id="appleCv"></canvas>
     <svg class="fb" viewBox="0 0 200 230" aria-hidden="true">
-      <defs><linearGradient id="afG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6ec62"/><stop offset=".5" stop-color="#ffd35c"/><stop offset="1" stop-color="#ff4b57"/></linearGradient></defs>
+      <defs><linearGradient id="afG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd8ff"/><stop offset=".5" stop-color="#ffd35c"/><stop offset="1" stop-color="#ff4b57"/></linearGradient></defs>
       <path d="M100 66 C78 44 30 52 22 104 C16 154 50 209 80 209 C92 209 94 204 100 204 C106 204 108 209 120 209 C150 209 184 154 178 104 C170 52 122 44 100 66 Z" fill="url(#afG)"/>
       <path d="M100 66 C100 48 106 34 118 24" fill="none" stroke="#7a4b24" stroke-width="7" stroke-linecap="round"/>
       <path d="M108 42 C120 16 150 12 164 22 C154 46 128 54 108 42 Z" fill="#6fd13a"/>
@@ -323,7 +357,7 @@ h2.t{background:linear-gradient(180deg,var(--ink) 30%,var(--muted));-webkit-back
   </div>
   <h1><span class="l"><i>Apple</i></span><span class="l"><i>Family</i></span></h1>
   <p class="sub"> Наша яблочная семья.</p>
-  <div class="row"><a class="cta" id="cta" href="https://t.me/applefamily67" target="_blank" rel="noopener noreferrer">Открыть в Telegram</a><a class="ghost" href="#time">Листать</a></div>
+  <div class="row"><a class="cta" id="cta" href="https://t.me/applefamily67" target="_blank" rel="noopener noreferrer">Открыть в Telegram</a><a class="ghost" href="#time">Листать</a><button class="ghost evg" type="button" data-ev>Ивент</button></div>
   <div class="cue" aria-hidden="true"><i></i></div>
 </div></div></header>
 
@@ -340,7 +374,7 @@ h2.t{background:linear-gradient(180deg,var(--ink) 30%,var(--muted));-webkit-back
   <ol class="tl" id="tl">
     <li class="ev past"><span class="node"></span><div class="card"><span class="tag">Было</span><time>4-5 декабря, 16:00 - 01:00</time><strong> Игры </strong><p>Войс-чат · 10 ч 05 мин · 5 человек</p></div></li>
     <li class="ev now"><span class="node"></span><div class="card"><span class="tag">Сейчас</span><div class="clock" id="clock">00:00:00</div><p id="today"></p></div></li>
-    <li class="ev next"><span class="node"></span><div class="card"><span class="tag">Скоро</span><time id="nextd">Суббота-Воскресенье, 18:00</time><strong>Фортнайт и Пиратсиккй Токен</strong><p>До войс-чата в Субботу-Воскресенье осталось:</p><div class="count" id="count" role="timer" aria-live="off"></div></div></li>
+    <li class="ev next"><span class="node"></span><div class="card"><span class="tag">Скоро</span><time id="nextd">Суббота-Воскресенье, 1:00</time><strong>Гриндим Пиратский Токен в Фортнайте</strong><p>До войс-чата в Субботу-Воскресенье осталось:</p><div class="count" id="count" role="timer" aria-live="off"></div></div></li>
   </ol>
 </div></section>
 
@@ -366,7 +400,7 @@ h2.t{background:linear-gradient(180deg,var(--ink) 30%,var(--muted));-webkit-back
         <div class="vw" tabindex="0" role="group" aria-label="Золотое дерево, 3D-награда. Стрелки вращают, Enter переворачивает."><canvas></canvas><div class="fbk" aria-hidden="true"><svg viewBox="0 0 200 230"><use href="#ap"/></svg></div></div>
         <div class="ai"><span class="chip">Золото</span><button class="flip" type="button" aria-pressed="false">Перевернуть</button></div>
         <h3>Золотое дерево</h3>
-        <p class="d">Награда семьи. Проведёно 4 часа.</p>
+        <p class="d">Награда семьи. Проведёно 6 часов.</p>
         <details><summary>Что выгравировано снизу</summary><div class="det"></div></details>
       </article>
       <article class="ac diamond" data-tier="diamond">
@@ -467,7 +501,7 @@ function ll(){lb.textContent=window.LITE?'Лайт: вкл':'Лайт: выкл'
 ll();lb.addEventListener('click',function(){try{localStorage.setItem('af-lite',window.LITE?'0':'1')}catch(e){}location.reload()});
 btn.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('af-theme',n)}catch(e){}label()});
 
-var P=[['Лафил','Мотиватор пойти в Войс-чат','она / он / любые','#8fe03c','#2f7d1a'],['Эд','Slut войс-чата','он / его','#ff4b57','#a31d6b'],['Висмут','Милость войс-чата и фэмэли','она / её','#2fd0b8','#1f6f9e'],['Дипи','Крутой чувачок','он / его','#ffb020','#e0303c'],['Тосеша','Когда нибудь она зайдет в войс-чат','она / её','#d9e84a','#5fa91f'],['Рено','Мега Аурафармер','она / он / любые','#ff5fa8','#be123c']];
+var P=[['Лафил','Мотиватор пойти в Войс-чат','она / он / любые','#8fe03c','#2f7d1a'],['Эд','Slut войс-чата','он / его','#ff4b57','#a31d6b'],['Висмут','Милость войс-чата и фэмэли','она / её','#2fd0b8','#1f6f9e'],['Дипи','Крутой чувачок','он / его','#ffb020','#e0303c'],['Тосеша','Когда нибудь она зайдет в войс-чат','она / её','#d9e84a','#5fa91f'],['Лексус','Мега Аурафармер','она / он / любые','#ff5fa8','#be123c'],['Леми','ОЧЕНЬ крутой чувак','он / его ','#9b8cff','#4a2fb8']];
 function deco(i){
   var L='M0 0C6 -9 18 -9 25 0C18 9 6 9 0 0Z',
   lf=function(x,y,r,k){return '<g transform="translate('+x+' '+y+') rotate('+r+') scale('+k+')"><path d="'+L+'" style="fill:var(--green)"/><path d="M1 0H22" stroke="#fff" stroke-opacity=".4" stroke-width="1"/></g>'},
@@ -490,7 +524,6 @@ P.forEach(function(p,i){
   li.style.setProperty('--c1',p[3]);
   li.style.setProperty('--d',(i%4)*.09+'s');
   li.append(a);li.append(deco(i));
-  if(i===0)li.append(el('span','badge','Мотиватор пойти в Войс-чат'));
 
   li.append(el('strong','',p[0]),el('div','role',p[1]),el('div','pr',p[2]));list.appendChild(li);
   if(fine&&!reduce){
@@ -586,7 +619,7 @@ if(fine&&!reduce){
 
     var AWARDS={
   diamond:{name:'АЛМАЗНОЕ ДЕРЕВО',foot:'APPLE FAMILY',head:['САМЫЙ ДОЛГИЙ','ВОЙС-ЧАТ'],big:'10 ЧАСОВ 5 МИНУТ',blocks:[
-    {label:'УЧАСТНИКИ',items:['Лафил','Висмут','Леми','Эд' 'Лексус'],per:3},
+    {label:'УЧАСТНИКИ',items:['Лафил','Висмут','Леми','Эд','Лексус'],per:3},
     {label:'ИГРЫ',items:['«Fortnite, Minecraft»'],per:3}]},
   gold:{name:'ЗОЛОТОЕ ДЕРЕВО',foot:'APPLE FAMILY',head:'ЗОЛОТОЕ ДЕРЕВО',sub:'Награда семьи',blocks:[
     {label:'ПРОВЕДЕНО',items:['6 ЧАСОВ'],per:1},
@@ -651,7 +684,7 @@ function makeEnv(R,soft){
     m.position.set(px,py,pz);m.lookAt(0,0,0);sc.add(m);
   }
   box(9,5,-6,8,7,0xfff1de,10);   /* главный софтбокс */
-  box(3,10,10,1,3,0xa6ec62,5);   /* зелёный контровой */
+  box(3,10,10,1,3,0x8fd8ff,5);   /* зелёный контровой */
   box(3,10,-10,-1,-2,0xff4b57,5);/* красный контровой */
   box(10,2.4,0,-7,5,0xcfe6ff,3); /* нижняя подсветка */
   box(12,2,0,9,-6,0xffffff,4);   /* верхняя полоса */
@@ -792,20 +825,43 @@ function buildHero(env,G,sc){
 
   sc.add(new TH.AmbientLight(0xffffff,.3));
   var dl=new TH.DirectionalLight(0xffffff,1.2);dl.position.set(3,4,5);sc.add(dl);
-  var pg=new TH.PointLight(0xa6ec62,1.6,24);pg.position.set(-5,1,3);sc.add(pg);
+  var pg=new TH.PointLight(0x8fd8ff,1.6,24);pg.position.set(-5,1,3);sc.add(pg);
   var pr=new TH.PointLight(0xff4b57,1.6,24);pr.position.set(5,-2,3);sc.add(pr);
 
-  var star=starTex(),O=new TH.Group(),orbs=[],RAD=1.65,rings=[];
-  [[1.65,.012,.5,-.22,0xffffff,.22],[1.95,.008,-.7,.3,0xa6ec62,.28]].forEach(function(c){
+  var O=new TH.Group(),lights=[],TS=.72,rings=[],FL=new TH.Group(),flakes=[],RAD=1.65;
+  [[1.65,.012,.5,-.22,0xffffff,.22],[1.95,.008,-.7,.3,0x8fd8ff,.28]].forEach(function(c){
     var r=new TH.Mesh(new TH.TorusGeometry(c[0],c[1],8,160),new TH.MeshBasicMaterial({color:c[4],transparent:true,opacity:c[5],blending:TH.AdditiveBlending,depthWrite:false}));
     r.rotation.set(PI/2+c[2]*.4,0,c[3]);sc.add(r);rings.push(r);
   });
-  ['#8fe03c','#ff4b57','#2fd0b8','#ffb020','#d9e84a','#4f8dff','#ff5fa8'].forEach(function(h){
-    var m=new TH.Mesh(new TH.SphereGeometry(.07,16,16),new TH.MeshBasicMaterial({color:new TH.Color(h)})),
-        q=new TH.Sprite(new TH.SpriteMaterial({map:star,color:new TH.Color(h),transparent:true,depthWrite:false,blending:TH.AdditiveBlending}));
-    q.scale.set(.6,.6,.6);m.add(q);O.add(m);orbs.push(m);
+  /* ёлка рядом с яблоком */
+  var tm=[lin(0x14653f),lin(0x1b7d4f),lin(0x249960)],tiers=[[.62,.7,.28],[.5,.62,.68],[.38,.55,1.04]],LC=[0xff4b57,0xffd35c,0x6cc4ff,0xffffff],
+      snowM=new TH.MeshStandardMaterial({color:lin(0xf4f9ff),roughness:.9});
+  tiers.forEach(function(c,n){
+    var g=new TH.Mesh(new TH.ConeGeometry(c[0],c[1],28),new TH.MeshStandardMaterial({color:tm[n],roughness:.75})),
+        s=new TH.Mesh(new TH.ConeGeometry(c[0]*.58,c[1]*.52,28),snowM);
+    g.position.y=c[2];s.position.y=c[2]+c[1]*.24;O.add(g,s);
   });
-  O.rotation.set(.5,0,-.22);sc.add(O);
+  var tk=new TH.Mesh(new TH.CylinderGeometry(.09,.11,.3,12),new TH.MeshStandardMaterial({color:lin(0x6b4423),roughness:.8})),
+      mn=new TH.Mesh(new TH.SphereGeometry(.55,24,12),snowM),ts=new TH.Mesh(new TH.OctahedronGeometry(.1),new TH.MeshBasicMaterial({color:0xffd35c}));
+  tk.position.y=-.15;mn.scale.set(1,.2,1);mn.position.y=-.3;ts.scale.y=1.4;ts.position.y=1.4;O.add(tk,mn,ts);
+  function trad(y){var m=0;tiers.forEach(function(c){var b=c[2]-c[1]/2,a=c[2]+c[1]/2;if(y>=b&&y<=a)m=Math.max(m,c[0]*(a-y)/c[1])});return m}
+  for(i=0;i<18;i++){var tf=i/18,ty=1.15-tf*1.2,tr=trad(ty)*1.04,ta=tf*TAU*3.3,tl=new TH.Mesh(new TH.SphereGeometry(.04,10,8),new TH.MeshBasicMaterial({color:LC[i%4]}));
+    tl.position.set(Math.cos(ta)*tr,ty,Math.sin(ta)*tr);O.add(tl);lights.push(tl)}
+  O.position.set(1.2,-1.05,.9);sc.add(O);
+
+  /* 7 снежинок на орбите вместо огоньков */
+  function snowTex(){
+    var c=cvs(128,128),g=c.getContext('2d'),k;
+    g.translate(64,64);g.strokeStyle='#fff';g.fillStyle='#fff';g.lineCap='round';g.lineWidth=5;
+    for(k=0;k<6;k++){g.save();g.rotate(k*PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,-56);
+      g.moveTo(0,-24);g.lineTo(-13,-37);g.moveTo(0,-24);g.lineTo(13,-37);
+      g.moveTo(0,-40);g.lineTo(-8,-48);g.moveTo(0,-40);g.lineTo(8,-48);g.stroke();g.restore()}
+    g.beginPath();g.arc(0,0,6,0,TAU);g.fill();
+    return new TH.CanvasTexture(c);
+  }
+  var sT=snowTex(),FCD=[0xff6b78,0xffb84d,0xffe066,0x7ee08a,0x5fd8ff,0x7aa2ff,0xc28cff],FCL=[0xe0303c,0xe08a00,0xc9a400,0x2f9e44,0x1c9fc8,0x3b6fe0,0x8f4fe0];
+  for(i=0;i<7;i++){var fsm=new TH.SpriteMaterial({map:sT,transparent:true,depthWrite:false}),fsp=new TH.Sprite(fsm);fsp.scale.set(.46,.46,.46);FL.add(fsp);flakes.push(fsp)}
+  FL.rotation.set(.5,0,-.22);sc.add(FL);
 
   /* крошки */
   var cr=[],cmat=new TH.MeshStandardMaterial({color:lin(0xfff1c8),roughness:.6});
@@ -883,9 +939,12 @@ function buildHero(env,G,sc){
     Ap.scale.set(S*g*sx*EE+1e-4,S*g*sy*EE+1e-4,S*g*sx*EE+1e-4);
     Ap.rotation.set(tx,-(1-k)*(1-k)*1.3+scrollY*.003+ty+(reduce?0:t*.06),(1-k)*.4+(reduce?0:Math.sin(t*.9)*.03)+Math.sin(age*45)*.05*kick);
     l1.rotation.z=l2.rotation.z=.3+(reduce?0:Math.sin(t*1.5)*.07)+imp*1.4;
-    var ok=clamp((a-FT-.2)/1.3,0,1);O.scale.setScalar(Math.max(.001,1-Math.pow(1-ok,3)));
+    var ok=clamp((a-FT-.2)/1.3,0,1);O.scale.setScalar(TS*Math.max(.001,1-Math.pow(1-ok,3)));
     rings[0].rotation.z=-.22+t*.04;rings[1].rotation.z=.3-t*.03;
-    for(var j=0;j<orbs.length;j++){var an=j/orbs.length*TAU+(reduce?0:t*.09);orbs[j].position.set(Math.cos(an)*RAD,0,Math.sin(an)*RAD)}
+    for(var j=0;j<lights.length;j++)lights[j].scale.setScalar(reduce?1:.65+.55*(.5+.5*Math.sin(t*2.6+j*1.7)));O.rotation.y=reduce?0:Math.sin(t*.4)*.25;
+    FL.scale.setScalar(Math.max(.001,1-Math.pow(1-ok,3)));var lt=document.documentElement.getAttribute('data-theme')==='light';
+    for(var q2=0;q2<flakes.length;q2++){var an=q2/flakes.length*TAU+(reduce?0:t*.09);flakes[q2].position.set(Math.cos(an)*RAD,0,Math.sin(an)*RAD);
+      flakes[q2].material.color.set(lt?FCL[q2]:FCD[q2]);flakes[q2].material.rotation=reduce?0:t*(q2%2?.3:-.25)+q2}
     var sv=clamp(k*(1-h*.6)*EE,0,1);if(hEl&&Math.abs(sv-shv)>.004){shv=sv;hEl.style.setProperty('--sh',sv.toFixed(3))}
     cr.forEach(function(q){if(q.life<=0)return;q.life-=dt;if(q.life<=0){q.m.visible=false;return}
       q.v.y-=6*dt;q.m.position.addScaledVector(q.v,dt);q.m.scale.setScalar(.055*Math.min(1,q.life/.5))});
@@ -985,7 +1044,7 @@ function buildAward(tier){return function(env,G,sc){
   Aw.position.y=.19;G.add(Aw);
   sc.add(new TH.AmbientLight(0xffffff,.2));
   var dl=new TH.DirectionalLight(0xffffff,1);dl.position.set(3,4,5);sc.add(dl);
-  var pg=new TH.PointLight(0xa6ec62,.8,24);pg.position.set(-5,1,3);sc.add(pg);
+  var pg=new TH.PointLight(0x8fd8ff,.8,24);pg.position.set(-5,1,3);sc.add(pg);
   var pr=new TH.PointLight(0xff4b57,.8,24);pr.position.set(5,-2,3);sc.add(pr);
 
   return {update:function(t,dt){
@@ -1136,7 +1195,7 @@ function frame(now){
   if(document.hidden)return;
   var dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)T+=dt;
   var dy=Math.abs(st.sy-prev);prev=st.sy;vel+=(dy-vel)*.1;
-  var D=st.sy*.009+T*.17,light=root.getAttribute('data-theme')==='light',hue=.3-.32*Math.min(1,st.tot*1.6),
+  var D=st.sy*.009+T*.17,light=root.getAttribute('data-theme')==='light',hue=.55+.07*Math.min(1,st.tot*1.6),
       bl=light?TH.NormalBlending:TH.AdditiveBlending;
   rings.forEach(function(r){
     var d=(((r.i*SP-D)%L)+L)%L;
@@ -1160,6 +1219,64 @@ cv.addEventListener('webglcontextlost',function(e){e.preventDefault();root.class
 requestAnimationFrame(frame);
 }catch(e){root.classList.add('nogl')}
 });
+</script>
+<dialog id="evd" aria-labelledby="evt">
+  <div class="evi">
+    <button class="evx" type="button" aria-label="Закрыть" data-x>×</button>
+    <svg class="evf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2"/></svg>
+    <p class="evs" id="evsub"></p>
+    <h2 id="evt">ИВЕНТ</h2>
+    <p class="evp" id="evtxt"></p>
+    <div class="era" id="era" hidden><h3 id="eraT"></h3><p id="eraP"></p><a class="ghost" id="eraL" href="#" target="_blank" rel="noopener noreferrer" hidden></a></div>
+    <a class="cta" href="https://t.me/applefamily67" target="_blank" rel="noopener noreferrer">Открыть в Telegram</a>
+  </div>
+</dialog>
+<script>
+(function(){
+var S=window.SITE||{},d=document.getElementById('evd');if(!d)return;
+var $=function(i){return document.getElementById(i)},root=document.documentElement;
+$('evt').textContent=S.eventTitle||'ИВЕНТ';$('evsub').textContent=S.eventSub||'';$('evtxt').textContent=S.eventText||'';
+if(S.eraTitle){$('era').hidden=false;$('eraT').textContent=S.eraTitle;$('eraP').textContent=S.eraText||'';
+  if(/^https?:\/\//i.test(S.eraLink||'')){var al=$('eraL');al.href=S.eraLink;al.textContent=S.eraLinkText||'Перейти';al.hidden=false}}
+function open(){root.style.overflow='hidden';
+  if(d.showModal)d.showModal();else d.setAttribute('open','');
+  try{if(window.AFS)window.AFS.play('flip')}catch(e){}}
+function close(){if(d.close)d.close();else{d.removeAttribute('open');root.style.overflow=''}}
+d.addEventListener('close',function(){root.style.overflow=''});
+d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-x'))close()});
+[].forEach.call(document.querySelectorAll('[data-ev]'),function(b){b.addEventListener('click',open)});
+})();
+</script>
+<script>
+/* снег: падает вниз, как и время на сайте */
+(function(){
+var cv=document.getElementById('snow');if(!cv)return;
+var x=cv.getContext('2d'),root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,
+    W=0,H=0,fl=[],T=0,last=performance.now(),py=0,sv=0;
+function mk(init){var z=Math.random();return{x:Math.random()*W,y:init?Math.random()*H:-14,z:z,r:1.2+z*z*4.4,v:18+z*60,ph:Math.random()*6.28,rot:Math.random()*6.28,w:.6+Math.random()*.8}}
+function size(){var dp=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dp;cv.height=H*dp;x.setTransform(dp,0,0,dp,0,0);
+  var L=window.LITE,n=Math.max(L?20:40,Math.min(L?45:130,Math.round(W*H/(L?26000:11000))));
+  while(fl.length<n)fl.push(mk(true));fl.length=n;if(reduce)draw()}
+function draw(){x.clearRect(0,0,W,H);var lt=root.getAttribute('data-theme')==='light';
+  x.strokeStyle=x.fillStyle=lt?'rgb(74,132,186)':'rgb(236,246,255)';x.lineCap='round';
+  for(var i=0;i<fl.length;i++){var f=fl[i];x.globalAlpha=(lt?.35:.3)+f.z*(lt?.5:.6);
+    if(f.r<2.6){x.beginPath();x.arc(f.x,f.y,f.r*.7,0,6.283);x.fill();continue}
+    x.lineWidth=.7+f.z*.8;x.beginPath();
+    for(var k=0;k<6;k++){var a=f.rot+k*1.0472,r=f.r,bx=f.x+Math.cos(a)*r*.55,by=f.y+Math.sin(a)*r*.55,bl=r*.32;
+      x.moveTo(f.x,f.y);x.lineTo(f.x+Math.cos(a)*r,f.y+Math.sin(a)*r);
+      x.moveTo(bx,by);x.lineTo(bx+Math.cos(a+.6)*bl,by+Math.sin(a+.6)*bl);
+      x.moveTo(bx,by);x.lineTo(bx+Math.cos(a-.6)*bl,by+Math.sin(a-.6)*bl)}
+    x.stroke()}
+  x.globalAlpha=1}
+function loop(n){requestAnimationFrame(loop);if(document.hidden){last=n;return}
+  var dt=Math.min(.05,(n-last)/1000);last=n;T+=dt;
+  var sy=window.scrollY||0;sv+=(Math.abs(sy-py)-sv)*.1;py=sy;var m=1+Math.min(2.5,sv*.04);
+  for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.v*dt*m;f.x+=Math.sin(T*.6+f.ph)*f.w*14*dt+8*f.z*dt;f.rot+=f.w*.4*dt;
+    if(f.y>H+14){f.y=-14;f.x=Math.random()*W}if(f.x>W+14)f.x=-14}
+  draw()}
+size();addEventListener('resize',size);
+if(!reduce)requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
